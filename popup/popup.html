@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>UchiHomework</title>
+  </head>
+  <body>
+    <header>
+      <span class="dot" id="dot"></span>
+      <h1>UchiHomework</h1>
+      <span class="ver">v3</span>
+    </header>
+
+    <div class="row">
+      <div class="lbl">
+        <span class="name">Автозаполнение</span>
+        <span class="sub" id="sub">…</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <p class="hint" id="hint">Проверяю вкладку…</p>
+
+    <button id="showPanel" class="btn" hidden>Показать панель на странице</button>
+
+    <footer>uchi.ru · работает на странице задания</footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

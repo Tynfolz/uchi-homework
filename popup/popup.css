@@ -1,0 +1,139 @@
+* { box-sizing: border-box; }
+
+body {
+  width: 268px;
+  margin: 0;
+  padding: 12px;
+  background: #f7f9fc;
+  color: #1f2733;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c6cb0;
+  letter-spacing: .2px;
+}
+
+.ver {
+  margin-left: auto;
+  font-size: 11px;
+  color: #98a2b0;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c2cbd6;
+  box-shadow: 0 0 0 3px rgba(194, 203, 214, .25);
+  transition: background .15s, box-shadow .15s;
+}
+
+.dot.on {
+  background: #2e9e4f;
+  box-shadow: 0 0 0 3px rgba(46, 158, 79, .18);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e3e9f1;
+  border-radius: 10px;
+}
+
+.lbl {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.name { font-weight: 600; }
+
+.sub {
+  font-size: 11px;
+  color: #7b8794;
+}
+
+/* тумблер */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex: none;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #c9d2dc;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background .18s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  transition: transform .18s;
+}
+
+.switch input:checked + .slider { background: #2e9e4f; }
+.switch input:checked + .slider::before { transform: translateX(18px); }
+.switch input:focus-visible + .slider { outline: 2px solid #4a90d9; outline-offset: 2px; }
+
+.hint {
+  margin: 10px 2px;
+  font-size: 12px;
+  color: #6b7785;
+}
+
+.btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #4a90d9;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover { background: #3d7fc4; }
+.btn:active { transform: translateY(1px); }
+
+footer {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #a3adba;
+}
