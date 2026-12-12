@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Tynfolz/uchi-homework"><img src="https://img.shields.io/github/stars/Tynfolz/uchi-homework?style=flat-square&color=4a90d9" alt="Stars"></a>
+  <a href="https://github.com/Tynfolz/uchi-homework/releases/latest"><img src="https://img.shields.io/github/v/release/Tynfolz/uchi-homework?style=flat-square&color=2e9e4f" alt="Release"></a>
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4a90d9?style=flat-square&logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/userscript-Tampermonkey-2e9e4f?style=flat-square" alt="Userscript">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT">
@@ -48,7 +49,8 @@
 
 > Нужен Chrome **111+** (content scripts в `MAIN`-мире).
 
-1. Скачай репозиторий: **Code → Download ZIP** и распакуй (или `git clone`).
+1. Скачай готовый архив из [**Releases**](https://github.com/Tynfolz/uchi-homework/releases/latest)
+   (`uchi-homework-extension-v3.0.0.zip`) и распакуй — или **Code → Download ZIP** всего репозитория.
 2. Открой `chrome://extensions/`.
 3. Включи **Режим разработчика** справа сверху.
 4. Нажми **Загрузить распакованное расширение** и выбери **корневую папку** репозитория
