@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "UchiHomework",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Панель ответов и автозаполнение заданий на uchi.ru. Включение и выключение — в попапе или прямо на странице.",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "activeTab"],
