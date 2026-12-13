@@ -36,26 +36,26 @@
   /* ============================ ПАНЕЛЬ ============================ */
   const CSS = `
     #uchiHomeworkPanel { position: fixed; top: 8px; right: 8px; z-index: 2147483647;
-      background: #fff; border: 2px solid #4a90d9; border-radius: 10px; padding: 8px 12px;
-      max-width: 340px; box-shadow: 0 4px 16px rgba(0,0,0,.25);
-      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; }
+      background: #101a14; border: 2px solid #2e9e4f; border-radius: 10px; padding: 8px 12px;
+      max-width: 340px; box-shadow: 0 4px 16px rgba(0,0,0,.5);
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #d9f2e2; }
     #uchiHomeworkPanel .uh-head { display: flex; align-items: center; gap: 8px; }
-    #uchiHomeworkPanel .uh-title { font-weight: 600; color: #2c6cb0; margin-right: auto; }
-    #uchiHomeworkPanel .uh-ans { margin: 4px 0; padding: 4px 6px; background: #eef6ff; border-radius: 6px; word-break: break-word; }
-    #uchiHomeworkPanel .uh-close { cursor: pointer; color: #999; user-select: none; font-size: 13px; }
-    #uchiHomeworkPanel .uh-close:hover { color: #d33; }
-    #uchiHomeworkPanel .uh-num { font-size: 12px; color: #666; }
-    #uchiHomeworkPanel .uh-status { font-size: 12px; color: #b36b00; margin-top: 3px; min-height: 1em; }
-    #uchiHomeworkPanel.uh-off { border-color: #b9c2cc; }
+    #uchiHomeworkPanel .uh-title { font-weight: 600; color: #3ddc84; margin-right: auto; }
+    #uchiHomeworkPanel .uh-ans { margin: 4px 0; padding: 4px 6px; background: #182a1f; border-radius: 6px; word-break: break-word; }
+    #uchiHomeworkPanel .uh-close { cursor: pointer; color: #7fa58c; user-select: none; font-size: 13px; }
+    #uchiHomeworkPanel .uh-close:hover { color: #3ddc84; }
+    #uchiHomeworkPanel .uh-num { font-size: 12px; color: #8fb39c; }
+    #uchiHomeworkPanel .uh-status { font-size: 12px; color: #d0b45a; margin-top: 3px; min-height: 1em; }
+    #uchiHomeworkPanel.uh-off { border-color: #2b3b31; }
     #uchiHomeworkPanel.uh-off .uh-body { opacity: .45; }
     /* тумблер */
     #uchiHomeworkPanel .uh-switch { position: relative; display: inline-block; width: 34px; height: 18px; flex: none; }
     #uchiHomeworkPanel .uh-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
-    #uchiHomeworkPanel .uh-slider { position: absolute; inset: 0; background: #c9d2dc; border-radius: 9px;
+    #uchiHomeworkPanel .uh-slider { position: absolute; inset: 0; background: #2b3b31; border-radius: 9px;
       cursor: pointer; transition: background .15s; }
     #uchiHomeworkPanel .uh-slider::before { content: ''; position: absolute; width: 14px; height: 14px;
-      left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: transform .15s;
-      box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+      left: 2px; top: 2px; background: #d9f2e2; border-radius: 50%; transition: transform .15s;
+      box-shadow: 0 1px 2px rgba(0,0,0,.4); }
     #uchiHomeworkPanel .uh-switch input:checked + .uh-slider { background: #2e9e4f; }
     #uchiHomeworkPanel .uh-switch input:checked + .uh-slider::before { transform: translateX(16px); }
   `;

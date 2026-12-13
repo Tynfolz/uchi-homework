@@ -13,14 +13,14 @@
   /* ============================ ПАНЕЛЬ ============================ */
   const CSS = `
     #uchiHomeworkPanel { position: fixed; top: 8px; right: 8px; z-index: 2147483647;
-      background: #fff; border: 2px solid #4a90d9; border-radius: 10px; padding: 8px 12px;
-      max-width: 340px; box-shadow: 0 4px 16px rgba(0,0,0,.25);
-      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; }
-    #uchiHomeworkPanel b { color: #2c6cb0; }
-    #uchiHomeworkPanel .uh-ans { margin: 4px 0; padding: 4px 6px; background: #eef6ff; border-radius: 6px; word-break: break-word; }
-    #uchiHomeworkPanel .uh-close { cursor: pointer; float: right; color: #999; margin-left: 8px; user-select: none; }
-    #uchiHomeworkPanel .uh-num { font-size: 12px; color: #666; }
-    #uchiHomeworkPanel .uh-status { font-size: 12px; color: #b36b00; margin-top: 3px; min-height: 1em; }
+      background: #101a14; border: 2px solid #2e9e4f; border-radius: 10px; padding: 8px 12px;
+      max-width: 340px; box-shadow: 0 4px 16px rgba(0,0,0,.5);
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #d9f2e2; }
+    #uchiHomeworkPanel b { color: #3ddc84; }
+    #uchiHomeworkPanel .uh-ans { margin: 4px 0; padding: 4px 6px; background: #182a1f; border-radius: 6px; word-break: break-word; }
+    #uchiHomeworkPanel .uh-close { cursor: pointer; float: right; color: #7fa58c; margin-left: 8px; user-select: none; }
+    #uchiHomeworkPanel .uh-num { font-size: 12px; color: #8fb39c; }
+    #uchiHomeworkPanel .uh-status { font-size: 12px; color: #d0b45a; margin-top: 3px; min-height: 1em; }
   `;
 
   const ensurePanel = (doc) => {
