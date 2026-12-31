@@ -51,29 +51,29 @@
 > Нужен Chrome **121+** или Firefox **128+** (Zen основан на Firefox, 128+ тоже подходит):
 > content scripts в `MAIN`-мире и единый `manifest.json` для Chromium и Gecko.
 
-1. Скачай готовый архив из [**Releases**](https://github.com/Tynfolz/uchi-homework/releases/latest)
-   (`uchi-homework-extension-v3.2.0.zip`) и распакуй — или **Code → Download ZIP** всего репозитория.
-
 **Chrome / Chromium / Edge / Brave:**
 
+1. Скачай архив из [**Releases**](https://github.com/Tynfolz/uchi-homework/releases/latest)
+   (`uchi-homework-extension-v3.2.0.zip`) и распакуй — или **Code → Download ZIP** всего репозитория.
 2. Открой `chrome://extensions/`.
 3. Включи **Режим разработчика** справа сверху.
 4. Нажми **Загрузить распакованное расширение** и выбери **корневую папку** репозитория
    (ту, где лежит `manifest.json`).
 
-**Firefox / Zen:**
+**Firefox / Zen (постоянная установка, без режима разработчика):**
 
-2. Открой `about:debugging#/runtime/this-firefox` (в Zen — `about:debugging#/runtime/this-firefox`).
-3. Нажми **Загрузить временное дополнение…** и выбери `manifest.json` из корня репозитория.
-4. Временное дополнение работает до перезапуска браузера. Для постоянной установки нужно
-   подписать `.xpi` в [AMO](https://addons.mozilla.org/developers/) (Unlisted/self-distribution)
-   либо, если сборка браузера позволяет, отключить проверку подписи
-   (`xpinstall.signatures.required = false` в `about:config`).
+1. Скачай подписанный Mozilla файл
+   [`uchi-homework-extension-v3.2.0.xpi`](https://github.com/Tynfolz/uchi-homework/releases/latest/download/uchi-homework-extension-v3.2.0.xpi).
+2. Открой `about:addons` → шестерёнка ⚙ → **«Установить дополнение из файла…»**
+   (или перетащи `.xpi` в окно браузера) и подтверди установку.
+3. Дополнение остаётся после перезапуска браузера и обновляется как обычное.
+   Для разработки можно ставить и временно: `about:debugging#/runtime/this-firefox` →
+   **Загрузить временное дополнение…** → `manifest.json` (живёт до перезапуска).
 
 **В обоих браузерах:**
 
-5. Открой `uchi.ru` → страницу задания (в адресе есть `homeworks/student/player/<uuid>`).
-6. В правом верхнем углу страницы появится панель **Ответы**, а на иконке расширения — бейдж `ON`.
+1. Открой `uchi.ru` → страницу задания (в адресе есть `homeworks/student/player/<uuid>`).
+2. В правом верхнем углу страницы появится панель **Ответы**, а на иконке расширения — бейдж `ON`.
 
 ### 2. Userscript (Tampermonkey)
 
