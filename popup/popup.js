@@ -1,5 +1,6 @@
 // Попап: единственный «пульт» расширения.
 
+const api = globalThis.browser ?? globalThis.chrome;
 const toggle = document.getElementById('toggle');
 const dot = document.getElementById('dot');
 const sub = document.getElementById('sub');
@@ -13,7 +14,7 @@ const paint = (on) => {
 
 const getTab = async () => {
   try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const [tab] = await api.tabs.query({ active: true, currentWindow: true });
     return tab || null;
   } catch (e) {
     return null;
@@ -23,7 +24,7 @@ const getTab = async () => {
 const isOnSite = (tab) => /^https:\/\/uchi\.ru\//i.test((tab && tab.url) || '');
 
 (async () => {
-  const { enabled } = await chrome.storage.local.get({ enabled: true });
+  const { enabled } = await api.storage.local.get({ enabled: true });
   toggle.checked = !!enabled;
   paint(!!enabled);
 
@@ -39,14 +40,14 @@ const isOnSite = (tab) => /^https:\/\/uchi\.ru\//i.test((tab && tab.url) || '');
 toggle.addEventListener('change', async () => {
   const on = toggle.checked;
   paint(on);
-  await chrome.storage.local.set({ enabled: on });
+  await api.storage.local.set({ enabled: on });
 });
 
 showBtn.addEventListener('click', async () => {
   const tab = await getTab();
   if (!tab || tab.id == null) return;
   try {
-    await chrome.tabs.sendMessage(tab.id, { type: 'showPanel' });
+    await api.tabs.sendMessage(tab.id, { type: 'showPanel' });
     window.close();
   } catch (e) {
     hint.textContent = 'Обнови вкладку uchi.ru и попробуй снова.';

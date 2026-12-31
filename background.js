@@ -1,26 +1,28 @@
-// Service worker: хранит состояние, рисует бейдж ON/OFF на иконке.
+// Service worker (Chrome) / event page (Firefox, Zen): хранит состояние,
+// рисует бейдж ON/OFF на иконке.
 
+const api = globalThis.browser ?? globalThis.chrome;
 const DEFAULTS = { enabled: true };
 
 async function paintBadge() {
-  const { enabled } = await chrome.storage.local.get(DEFAULTS);
+  const { enabled } = await api.storage.local.get(DEFAULTS);
   try {
-    await chrome.action.setBadgeText({ text: enabled ? 'ON' : 'OFF' });
-    await chrome.action.setBadgeBackgroundColor({ color: enabled ? '#2e9e4f' : '#9aa0a6' });
+    await api.action.setBadgeText({ text: enabled ? 'ON' : 'OFF' });
+    await api.action.setBadgeBackgroundColor({ color: enabled ? '#2e9e4f' : '#9aa0a6' });
   } catch (e) {
     // бейдж недоступен — не критично
   }
 }
 
-chrome.runtime.onInstalled.addListener(async () => {
-  const cur = await chrome.storage.local.get(DEFAULTS);
-  await chrome.storage.local.set(cur); // проставляем значения по умолчанию один раз
+api.runtime.onInstalled.addListener(async () => {
+  const cur = await api.storage.local.get(DEFAULTS);
+  await api.storage.local.set(cur); // проставляем значения по умолчанию один раз
   paintBadge();
 });
 
-chrome.runtime.onStartup.addListener(paintBadge);
+api.runtime.onStartup.addListener(paintBadge);
 
-chrome.storage.onChanged.addListener((changes, area) => {
+api.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.enabled) paintBadge();
 });
 

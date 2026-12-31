@@ -1,13 +1,23 @@
 {
   "manifest_version": 3,
   "name": "UchiHomework",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Панель ответов и автозаполнение заданий на uchi.ru. Включение и выключение — в попапе или прямо на странице.",
-  "minimum_chrome_version": "111",
+  "minimum_chrome_version": "121",
   "permissions": ["storage", "activeTab"],
   "host_permissions": ["https://uchi.ru/*"],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "uchi-homework@tynfolz",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
   },
   "action": {
     "default_title": "UchiHomework",

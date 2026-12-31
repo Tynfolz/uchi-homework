@@ -28,7 +28,7 @@
 
 | Вариант | Где запускать | Что умеет |
 | --- | --- | --- |
-| 🧩 **Расширение Chrome** | `chrome://extensions` → Load unpacked | панель на странице, тумблер ON/OFF, автозаполнение и автоклик |
+| 🧩 **Расширение (Chrome / Firefox / Zen)** | `chrome://extensions` или `about:debugging` | панель на странице, тумблер ON/OFF, автозаполнение и автоклик |
 | 🐵 **Userscript** | Tampermonkey / Violentmonkey | то же самое плюс `<select>`, radio/checkbox и варианты А/Б/В |
 | ⌨️ **Консольный скрипт** | DevTools → Console на странице задания | быстрый запуск без установки |
 
@@ -39,22 +39,39 @@
 - **Умный клик по «Продолжить»** — полная цепочка `pointer*`/`mouse*`-событий с реальными
   координатами кнопки, плюс запасные варианты (`click()`, Enter/Space, клик по родителю).
 - **Работа во вложенных iframe и Shadow DOM** — обход документов и глубокий поиск элементов.
+- **Кросбраузерность** — один код и один манифест для Chrome/Chromium (121+) и Firefox/Zen (128+).
 - **Переключение ON/OFF** в попапе расширения и прямо на странице. Состояние хранится
   в `chrome.storage.local` и синхронизируется между вкладками.
 - **Бейдж ON/OFF** на иконке расширения.
 
 ## Установка
 
-### 1. Расширение для Chrome
+### 1. Расширение для Chrome / Firefox / Zen
 
-> Нужен Chrome **111+** (content scripts в `MAIN`-мире).
+> Нужен Chrome **121+** или Firefox **128+** (Zen основан на Firefox, 128+ тоже подходит):
+> content scripts в `MAIN`-мире и единый `manifest.json` для Chromium и Gecko.
 
 1. Скачай готовый архив из [**Releases**](https://github.com/Tynfolz/uchi-homework/releases/latest)
-   (`uchi-homework-extension-v3.0.0.zip`) и распакуй — или **Code → Download ZIP** всего репозитория.
+   (`uchi-homework-extension-v3.2.0.zip`) и распакуй — или **Code → Download ZIP** всего репозитория.
+
+**Chrome / Chromium / Edge / Brave:**
+
 2. Открой `chrome://extensions/`.
 3. Включи **Режим разработчика** справа сверху.
 4. Нажми **Загрузить распакованное расширение** и выбери **корневую папку** репозитория
    (ту, где лежит `manifest.json`).
+
+**Firefox / Zen:**
+
+2. Открой `about:debugging#/runtime/this-firefox` (в Zen — `about:debugging#/runtime/this-firefox`).
+3. Нажми **Загрузить временное дополнение…** и выбери `manifest.json` из корня репозитория.
+4. Временное дополнение работает до перезапуска браузера. Для постоянной установки нужно
+   подписать `.xpi` в [AMO](https://addons.mozilla.org/developers/) (Unlisted/self-distribution)
+   либо, если сборка браузера позволяет, отключить проверку подписи
+   (`xpinstall.signatures.required = false` в `about:config`).
+
+**В обоих браузерах:**
+
 5. Открой `uchi.ru` → страницу задания (в адресе есть `homeworks/student/player/<uuid>`).
 6. В правом верхнем углу страницы появится панель **Ответы**, а на иконке расширения — бейдж `ON`.
 
@@ -92,15 +109,17 @@ https://uchi.ru/exercises/api/v1/students/gateway_sessions/<uuid>
 - В MAIN-мире нет `chrome.*` API, поэтому `content/bridge.js` (обычный изолированный
   контент-скрипт) принимает `window.postMessage`, пишет состояние в `chrome.storage`
   и присылает изменения обратно.
-- `background.js` — service worker: хранит состояние и рисует бейдж `ON`/`OFF`.
+- `background.js` — service worker (Chrome) / event page (Firefox, Zen): хранит состояние и рисует бейдж `ON`/`OFF`.
+  В коде используется `const api = globalThis.browser ?? globalThis.chrome`, поэтому одинаково
+  работает с `chrome.*` в Chromium и `browser.*` в Gecko.
 - `popup/` — попап с тумблером и кнопкой возврата панели.
 
 ## Структура репозитория
 
 ```
 uchi-homework/
-├─ manifest.json                  MV3-манифест расширения
-├─ background.js                  service worker: состояние + бейдж ON/OFF
+├─ manifest.json                  MV3-манифест (Chrome 121+ и Firefox/Zen 128+)
+├─ background.js                  service worker / event page: состояние + бейдж ON/OFF
 ├─ content/
 │  ├─ bridge.js                   изолированный мир: chrome.storage ↔ страница
 │  └─ solver.js                   MAIN-мир: логика решения
@@ -128,6 +147,7 @@ const TICK_MS = 800;   // период проверки состояния ст�
 ## Ограничения
 
 - Расширение работает только на `https://uchi.ru/*`.
+- В Firefox/Zen расширение ставится как временное дополнение через `about:debugging` либо подписанным `.xpi`.
 - Нужен вход в аккаунт: ответы запрашиваются тем же запросом, что и сайт.
 - Вёрстка Учи.ру может меняться — тогда селекторы и кнопки придётся обновить.
 - Если панель не появилась — обнови вкладку: контент-скрипты переинжектируются при загрузке.
